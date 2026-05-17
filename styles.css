@@ -1,0 +1,216 @@
+/* --- CONFIGURACIÓN GENERAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    color: #023047;
+}
+
+/* --- NAVBAR (FLEXBOX) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #023047;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #219ebc;
+}
+
+/* --- HERO (FLEXBOX CENTRADO) --- */
+.hero {
+    height: 70vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1578593139888-39622e207764?w=1200') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+.btn {
+    padding: 12px 30px;
+    background-color: #ffb703;
+    color: #023047;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #fb8500;
+    transform: scale(1.05);
+}
+
+/* --- GALERÍA (CSS GRID CON RESPONSIVIDAD NATIVA) --- */
+.galeria-section {
+    padding: 60px 5%;
+}
+
+.grid-galeria {
+    display: grid;
+    /* auto-fit calcula cuántas columnas caben según el tamaño mínimo asignado (300px) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.tarjeta {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    /* Transición suave para el efecto Hover */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tarjeta-img {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+}
+
+.tarjeta h3 {
+    padding: 15px 15px 5px 15px;
+    color: #023047;
+}
+
+.tarjeta p {
+    padding: 0 15px 20px 15px;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Efecto visual extra en tarjetas */
+.tarjeta:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* --- INFORMACIÓN (FLEXBOX CON WRAP) --- */
+.info-section {
+    padding: 60px 5%;
+    background-color: #e0f2fe;
+}
+
+.flex-info {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap; /* Permite que caigan si no caben */
+    gap: 20px;
+}
+
+.info-box {
+    flex: 1;
+    min-width: 250px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    border-left: 5px solid #219ebc;
+}
+
+.info-box h4 {
+    margin-bottom: 10px;
+    color: #023047;
+    font-size: 1.2rem;
+}
+
+/* --- FOOTER (FLEXBOX) --- */
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #023047;
+    color: white;
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   📱 RESPONSIVIDAD (MEDIA QUERIES REQUERIDOS)
+   ========================================= */
+
+/* ESCRITORIO (Definido por defecto arriba gracias al auto-fit, pero aseguramos comportamiento aquí si es necesario) */
+@media (min-width: 901px) {
+    .grid-galeria {
+        grid-template-columns: repeat(3, 1fr); /* Fuerza 3 columnas exactas en pantallas grandes si así se prefiere */
+    }
+}
+
+/* TABLET (max-width: 900px) */
+@media (max-width: 900px) {
+    .grid-galeria {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas obligatorias */
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* MÓVIL (max-width: 600px) */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column; /* Menu en columna */
+        gap: 15px;
+    }
+    
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .nav-links a {
+        margin: 0 10px;
+    }
+
+    .grid-galeria {
+        grid-template-columns: 1fr; /* 1 sola columna */
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+}
